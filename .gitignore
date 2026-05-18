@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-electron
+dist-package
+*.sqlite
+*.db
+*.enc
+.env
+hfpis.log

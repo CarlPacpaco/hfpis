@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(timeout 30 bash -c \"while ! nc -z localhost 5173; do sleep 1; done; echo 'Dev server is ready'\")",
+      "Bash(powershell -command \"Start-Process npm -ArgumentList 'run dev' -NoNewWindow; Start-Sleep -Seconds 10\")",
+      "Bash(npx vite *)",
+      "Bash(npx tsc *)"
+    ]
+  }
+}

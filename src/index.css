@@ -1,0 +1,264 @@
+/* Imports moved to main.tsx for better dev server stability */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import 'react-big-calendar/lib/css/react-big-calendar.css';
+
+@layer base {
+  :root {
+    --background: #f8fafc;
+    --foreground: #0f172a;
+    --card: #ffffff;
+    --card-foreground: #0f172a;
+    --popover: #ffffff;
+    --popover-foreground: #0f172a;
+    --primary: #2563eb;
+    --primary-foreground: #ffffff;
+    --secondary: #f1f5f9;
+    --secondary-foreground: #475569;
+    --muted: #f8fafc;
+    --muted-foreground: #64748b;
+    --accent: #eff6ff;
+    --accent-foreground: #1e40af;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    --success: #10b981;
+    --success-foreground: #ffffff;
+    --warning: #f59e0b;
+    --warning-foreground: #ffffff;
+    --border: #e2e8f0;
+    --input: #e2e8f0;
+    --ring: #2563eb;
+    --radius: 0.5rem;
+
+    --chart-1: #2563eb;
+    --chart-2: #10b981;
+    --chart-3: #f59e0b;
+    --chart-4: #ef4444;
+    --chart-5: #8b5cf6;
+
+    --sidebar: #ffffff;
+    --sidebar-foreground: #0f172a;
+    --sidebar-primary: #2563eb;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #eff6ff;
+    --sidebar-accent-foreground: #1e40af;
+    --sidebar-border: #e2e8f0;
+    --sidebar-ring: #2563eb;
+  }
+
+  .dark {
+    --background: #020617;
+    --foreground: #f1f5f9;
+    --card: #0f172a;
+    --card-foreground: #f1f5f9;
+    --popover: #0f172a;
+    --popover-foreground: #f1f5f9;
+    --primary: #3b82f6;
+    --primary-foreground: #ffffff;
+    --secondary: #1e293b;
+    --secondary-foreground: #94a3b8;
+    --muted: #1e293b;
+    --muted-foreground: #64748b;
+    --accent: #1d4ed8;
+    --accent-foreground: #ffffff;
+    --destructive: #f43f5e;
+    --destructive-foreground: #ffffff;
+    --success: #34d399;
+    --success-foreground: #020617;
+    --warning: #fbbf24;
+    --warning-foreground: #020617;
+    --border: #1e293b;
+    --input: #1e293b;
+    --ring: #3b82f6;
+
+    --chart-1: #3b82f6;
+    --chart-2: #34d399;
+    --chart-3: #fbbf24;
+    --chart-4: #f43f5e;
+    --chart-5: #a78bfa;
+
+    --sidebar: #020617;
+    --sidebar-foreground: #f1f5f9;
+    --sidebar-primary: #3b82f6;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #1e293b;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: #1e293b;
+    --sidebar-ring: #3b82f6;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Geist Variable', system-ui, sans-serif;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Prevent text selection on interactive elements */
+button, [role="button"], nav {
+  user-select: none;
+}
+/* Schedule page calendar polish */
+.schedule-calendar .rbc-toolbar {
+  margin-bottom: 0.85rem;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.schedule-calendar .rbc-toolbar-label {
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.schedule-calendar .rbc-btn-group button {
+  border-color: hsl(var(--border));
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+}
+
+.schedule-calendar .rbc-btn-group button.rbc-active {
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.schedule-calendar .rbc-month-view,
+.schedule-calendar .rbc-time-view,
+.schedule-calendar .rbc-agenda-view {
+  border-color: hsl(var(--border));
+  border-radius: 0.6rem;
+}
+
+.schedule-calendar .rbc-header,
+.schedule-calendar .rbc-time-header-content,
+.schedule-calendar .rbc-time-content,
+.schedule-calendar .rbc-month-row + .rbc-month-row {
+  border-color: hsl(var(--border));
+}
+
+.schedule-calendar .rbc-off-range-bg {
+  background: hsl(var(--muted) / 0.35);
+}
+
+.schedule-calendar .rbc-today {
+  background: hsl(var(--accent) / 0.25);
+}
+
+.schedule-event {
+  border: 0;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.schedule-event--scheduled {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.schedule-event--completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.schedule-event--cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.schedule-event--noshow {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+/* Classic month-grid look */
+.schedule-calendar--classic .rbc-toolbar {
+  border-bottom: 1px solid hsl(var(--border));
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.schedule-calendar--classic .rbc-toolbar-label {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.schedule-calendar--classic .rbc-btn-group button {
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.schedule-calendar--classic .rbc-month-view {
+  border: 1px solid hsl(var(--border));
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.schedule-calendar--classic .rbc-header {
+  background: hsl(var(--muted) / 0.45);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+  padding: 10px 6px;
+}
+
+.schedule-calendar--classic .rbc-date-cell {
+  padding: 4px 6px;
+  text-align: left;
+}
+
+.schedule-calendar--classic .rbc-date-cell > a {
+  font-size: 12px;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.schedule-calendar--classic .rbc-day-bg {
+  background: hsl(var(--card));
+}
+
+.schedule-calendar--classic .rbc-off-range-bg,
+.schedule-calendar--classic .rbc-off-range {
+  background: hsl(var(--muted) / 0.32);
+  color: hsl(var(--muted-foreground));
+}
+
+.schedule-calendar--classic .rbc-row-content {
+  z-index: 2;
+}
+
+.schedule-calendar--classic .rbc-row-segment .rbc-event-content {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
